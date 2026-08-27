@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-body;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  /* Respect reduced-motion preference site-wide */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Wood-plank divider: a structural seam instead of a generic hairline */
+  .plank-seam {
+    background-image: repeating-linear-gradient(
+      90deg,
+      theme('colors.wood.DEFAULT') 0px,
+      theme('colors.wood.DEFAULT') 2px,
+      transparent 2px,
+      transparent 140px
+    );
+    height: 10px;
+  }
+
+  .paper-grain {
+    background-image: radial-gradient(theme('colors.wood.light') 0.5px, transparent 0.5px);
+    background-size: 14px 14px;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-4 focus-visible:ring-sky/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  }
+}
