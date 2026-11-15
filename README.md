@@ -40,25 +40,26 @@ npm run build
 npm start
 ```
 
-## Adding your real projects and designs (the zip you'll upload)
+## Adding or changing photos
 
-Everything image-related currently points at a **placeholder**. When your
-zip of designs/photos is ready:
+Photos live in `public/images/`:
 
-1. Unzip your project photos into `public/images/projects/<project-slug>/`
-   (one folder per delivered project).
-2. Unzip category photos into `public/images/categories/`.
-3. Open `data/projects.js` and replace the three placeholder entries with
-   one entry per real project — `slug`, `title`, `location`, `year`,
-   `summary`, and the `image` path to the cover photo.
-4. Open `data/categories.js` and update each `image` path to point at the
-   real category photo.
-5. Swap `ProjectGrid.js`'s "photo coming soon" placeholder box for a real
-   `next/image` — happy to wire this in myself as soon as the files exist,
-   since the exact filenames will decide the code.
+- `public/images/categories/` — the 5 homepage category photos (replace a
+  file, keep its filename).
+- `public/images/gallery/<category>/` — gallery photos, one folder per
+  category (`bunk-beds`, `full-room-sets`, `study-units`,
+  `wardrobes-storage`, `kids-beds`).
 
-No other file needs to change — the page components already read from
-these two data files.
+To add a photo: resize it to about 1400px wide, put it in the right gallery
+folder, then add one line to `data/projects.js`:
+
+```js
+{ slug: "bunk-beds-58", title: "Blue bunk bed with slide", category: "bunk-beds", image: "/images/gallery/bunk-beds/bunk-beds-58.jpg" },
+```
+
+The first 3 entries in that file are the ones previewed on the homepage.
+The `/projects` page shows every entry with category filter tabs and a
+full-size viewer; category cards on the homepage link to the filtered view.
 
 ## SEO already wired in
 
@@ -107,7 +108,7 @@ All motion respects `prefers-reduced-motion` via the global rule in
 
 ## What's still a placeholder
 
-- All project/category photos (waiting on your zip)
+- Gallery photos have titles but no location/year yet (add them to `data/projects.js` if wanted)
 - Sample WhatsApp number and email are pulled from your public Facebook
   page — double check they're still current
 - The 3 testimonials on the homepage are placeholder text (`data/testimonials.js`)
