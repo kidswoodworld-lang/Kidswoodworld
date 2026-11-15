@@ -1,8 +1,7 @@
 // data/categories.js
 // --- MODEL: furniture categories shown in the homepage grid ---
-// "image" paths point into /public/images/categories/ — drop your
-// real photos in with these exact filenames once the design zip
-// is ready, and the placeholders will be replaced automatically.
+// "image" paths point into /public/images/categories/ — replace a
+// file there (keeping the same filename) to change a category photo.
 
 export const categories = [
   {
@@ -32,5 +31,12 @@ export const categories = [
     blurb: "Bed, storage and study designed together as one themed room.",
     image: "/images/categories/room-sets.jpg",
     accent: "leaf",
+  },
+  {
+    slug: "kids-beds",
+    title: "Kids' Beds",
+    blurb: "Single, storage and trundle beds in shapes and colours kids love.",
+    image: "/images/categories/kids-beds.jpg",
+    accent: "sky",
   },
 ];
